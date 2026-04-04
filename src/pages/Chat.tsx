@@ -67,7 +67,15 @@ function Chat() {
     setSelectedOrb(conv);
   };
 
-  const messages = [
+  type MessageType = {
+    id: number;
+    text: string | null;
+    sender: 'incoming' | 'outgoing' | null;
+    meta: string | null;
+    date: string | null;
+  };
+
+  const messages: MessageType[] = [
     {
       id: 1,
       text: null,
@@ -78,7 +86,7 @@ function Chat() {
     {
       id: 2,
       text: selectedOrb.message,
-      sender: 'incoming' as const,
+      sender: 'incoming',
       meta: `${selectedOrb.name} · Now ✓✓`,
       date: null,
     }
@@ -164,21 +172,21 @@ function Chat() {
             </div>
           </div>
 
-          <div className="chat-messages" style={{ flex: 1, padding: '2rem', overflowY: 'auto' }}>
+          <div className="chat-messages" style={{ flex: 1, padding: '2rem', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
             {messages.map((msg) => {
               if (msg.date) {
                 return (
-                  <div key={msg.id} className="chat-date-divider" style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)', margin: '1rem 0' }}>
+                  <div key={msg.id} className="chat-date-divider" style={{ alignSelf: 'center', fontSize: '0.8rem', color: 'var(--text-muted)', margin: '1rem 0' }}>
                     {msg.date}
                   </div>
                 );
               }
               return (
-                <div key={msg.id} className={`chat-bubble ${msg.sender}`} style={{ display: 'flex', flexDirection: 'column', maxWidth: '70%', alignItems: msg.sender === 'outgoing' ? 'flex-end' : 'flex-start', alignSelf: msg.sender === 'outgoing' ? 'flex-end' : 'flex-start', marginBottom: '1.5rem', marginLeft: msg.sender === 'incoming' ? '0' : 'auto' }}>
-                  <div className="bubble-text" style={{ background: msg.sender === 'outgoing' ? 'var(--accent-color)' : 'var(--card-bg)', padding: '1rem', borderRadius: '12px', border: msg.sender === 'incoming' ? '1px solid var(--card-border)' : 'none', color: '#fff', fontSize: '1rem', lineHeight: 1.5 }}>
+                <div key={msg.id} className={`chat-bubble ${msg.sender}`} style={{ display: 'flex', flexDirection: 'column', maxWidth: '70%', alignSelf: msg.sender === 'outgoing' ? 'flex-end' : 'flex-start', marginBottom: '1.5rem' }}>
+                  <div className="bubble-text" style={{ background: msg.sender === 'outgoing' ? 'var(--accent-color)' : 'var(--card-bg)', padding: '1rem', borderRadius: '12px', border: msg.sender === 'incoming' ? '1px solid var(--card-border)' : 'none', color: '#fff', fontSize: '1rem', lineHeight: 1.5, wordBreak: 'break-word', width: 'fit-content' }}>
                     {msg.text}
                   </div>
-                  <div className="bubble-meta" style={{ fontSize: '0.75rem', color: 'var(--text-dark)', marginTop: '0.5rem' }}>{msg.meta}</div>
+                  <div className="bubble-meta" style={{ fontSize: '0.75rem', color: 'var(--text-dark)', marginTop: '0.5rem', alignSelf: msg.sender === 'outgoing' ? 'flex-end' : 'flex-start' }}>{msg.meta}</div>
                 </div>
               );
             })}
