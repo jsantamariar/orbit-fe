@@ -8,21 +8,24 @@ import Chat from './pages/Chat';
 import Plans from './pages/Plans';
 import Login from './pages/Login';
 import Guides from './pages/Guides';
+import Gateway from './components/Gateway';
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/plans" element={<Plans />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/guides" element={<Guides />} />
-        <Route path="/chat" element={<Chat />} />
-        <Route path="/admin/dashboard" element={<Dashboard />} />
-        <Route path="/admin/transactions" element={<Transactions />} />
-        <Route path="/admin/reviews" element={<Reviews />} />
-        <Route path="/admin/invoices" element={<Invoices />} />
-      </Routes>
+      <Gateway>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/plans" element={<Plans />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/guides" element={<Guides />} />
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/admin/dashboard" element={<Dashboard />} />
+          <Route path="/admin/transactions" element={<Transactions />} />
+          <Route path="/admin/reviews" element={<Reviews />} />
+          <Route path="/admin/invoices" element={<Invoices />} />
+        </Routes>
+      </Gateway>
     </BrowserRouter>
   );
 }
