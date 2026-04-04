@@ -24,11 +24,10 @@ const RefreshIcon = () => (
   </svg>
 );
 
-function ProgressCard({ title, value, goal, goalPct, color, unit = 'h' }: {
+function ProgressCard({ title, value, goal, color, unit = 'h' }: {
   title: string;
   value: number;
   goal: number;
-  goalPct: number;
   color: 'orange' | 'teal';
   unit?: string;
 }) {
@@ -42,8 +41,7 @@ function ProgressCard({ title, value, goal, goalPct, color, unit = 'h' }: {
       </div>
       <div className="progress-bar-area">
         <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${pct}%` }} data-color={color}
-            className={`progress-fill ${color}`}>
+          <div className={`progress-fill ${color}`} style={{ width: `${pct}%` }} data-color={color}>
             <div className="progress-thumb">
               <div className="progress-label-top">{value}{unit}</div>
             </div>
@@ -83,7 +81,7 @@ function Dashboard() {
         Active Hours <InfoIcon />
       </div>
       <div className="progress-cards-grid" style={{ marginBottom: '2rem' }}>
-        <ProgressCard title="Active Hours" value={104} goal={80} goalPct={80} color="orange" unit="h" />
+        <ProgressCard title="Active Hours" value={104} goal={80} color="orange" unit="h" />
         <div className="progress-card">
           <div className="progress-card-title">
             Schedule compilation <InfoIcon />
